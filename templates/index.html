@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CuacaKita — Pendeteksi Cuaca</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top"><div class="brand">☀️ CuacaKita</div><span>Pendeteksi Cuaca GPS & Foto</span></header>
+<main class="container">
+  <section class="hero">
+    <div><p class="eyebrow">INFORMASI CUACA LOKAL</p><h1>Kenali cuaca di sekitarmu.</h1>
+    <p>Pantau kondisi cuaca berdasarkan lokasi GPS, cari kota, analisis foto langit, dan tanyakan kondisi cuaca kepada asisten AI.</p></div>
+    <div class="hero-icon">🌤️</div>
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><div><p class="eyebrow">LOKASI</p><h2>Periksa cuaca</h2></div><span class="pill">Data langsung</span></div>
+    <div class="controls">
+      <button class="primary" id="gpsBtn">◎ Gunakan lokasi GPS</button>
+      <div class="search"><input id="cityInput" placeholder="Contoh: Banda Aceh"><button id="searchBtn">Cari kota</button></div>
+    </div>
+    <p class="hint">Izinkan akses lokasi pada browser untuk menggunakan GPS. Jika tidak, masukkan nama kota.</p>
+    <div id="status" class="status">Belum ada lokasi yang dipilih.</div>
+    <div id="weather" class="weather hidden">
+      <div class="weather-main"><div><div id="weatherName" class="weather-name">—</div><div id="placeName" class="place">—</div><div id="weatherTime" class="hint">—</div></div><div id="weatherEmoji" class="big-icon">🌤️</div></div>
+      <div class="metrics">
+        <div class="metric"><span>🌡️ Suhu</span><b id="temp">—</b></div>
+        <div class="metric"><span>🤔 Terasa</span><b id="feels">—</b></div>
+        <div class="metric"><span>💧 Kelembapan</span><b id="humidity">—</b></div>
+        <div class="metric"><span>🌧️ Curah hujan</span><b id="rain">—</b></div>
+        <div class="metric"><span>💨 Kecepatan angin</span><b id="wind">—</b></div>
+        <div class="metric"><span>📍 Koordinat</span><b id="coords">—</b></div>
+      </div>
+      <h3>Prakiraan 3 hari</h3><div id="forecast" class="forecast"></div>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <p class="eyebrow">ANALISIS GAMBAR</p><h2>Deteksi cuaca dari foto</h2>
+      <p class="hint">Unggah foto langit atau kondisi cuaca. Model klasifikasi gambar akan memberikan beberapa kemungkinan label.</p>
+      <form id="photoForm"><label class="upload"><span>📷</span><input type="file" id="photo" name="foto" accept="image/*" required><b>Pilih foto</b><small>JPG, PNG, maksimal 8 MB</small></label><button class="primary full" type="submit">Analisis foto</button></form>
+      <div id="photoResult" class="result"></div>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">ASISTEN CUACA</p><h2>Tanya jawab AI</h2>
+      <p class="hint">Tanyakan arti kondisi cuaca, suhu, kelembapan, atau saran kegiatan berdasarkan data yang dimuat.</p>
+      <div id="chat" class="chat"><div class="bubble bot">Halo! Muat data cuaca terlebih dahulu, lalu tanyakan kondisi cuaca di lokasi tersebut.</div></div>
+      <form id="chatForm" class="chat-form"><input id="question" placeholder="Contoh: Apakah cocok untuk berlari?" required><button class="primary">Kirim</button></form>
+      <small class="hint">Catatan: AI bukan layanan peringatan darurat. Periksa informasi resmi saat cuaca ekstrem.</small>
+    </section>
+  </div>
+
+  <section class="panel glossary">
+    <p class="eyebrow">KAMUS CUACA</p><h2>Jenis-jenis kondisi cuaca</h2>
+    <div class="glossary-grid">
+      <div>☀️ <b>Cerah</b><small>Langit umumnya bersih dari awan.</small></div>
+      <div>🌤️ <b>Cerah berawan</b><small>Matahari terlihat dengan beberapa awan.</small></div>
+      <div>☁️ <b>Berawan</b><small>Langit tertutup awan dalam jumlah cukup banyak.</small></div>
+      <div>🌥️ <b>Mendung</b><small>Awan tebal menutupi sebagian besar langit.</small></div>
+      <div>🌫️ <b>Berkabut</b><small>Titik air kecil di udara mengurangi jarak pandang.</small></div>
+      <div>🌦️ <b>Gerimis</b><small>Hujan dengan butiran air sangat kecil.</small></div>
+      <div>🌧️ <b>Hujan</b><small>Air jatuh dari awan dengan intensitas beragam.</small></div>
+      <div>⛈️ <b>Badai petir</b><small>Hujan disertai petir dan kemungkinan angin kencang.</small></div>
+      <div>❄️ <b>Salju</b><small>Kristal es turun dari atmosfer; tidak umum di Indonesia.</small></div>
+    </div>
+  </section>
+  <footer>CuacaKita · Sumber data cuaca: Open-Meteo · Hasil foto merupakan prediksi model AI.</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
